@@ -1,0 +1,50 @@
+{ 
+
+  "pages": [
+    "pages/login/login",
+    "pages/profile-edit/profile-edit",
+    "pages/index/index",
+    "pages/onboarding/onboarding",
+    "pages/create/create",
+    "pages/detail/detail",
+    "pages/profile/profile",
+    "pages/feedback/feedback",
+    "pages/search/search",
+    "pages/edit/edit"
+  ],
+  "window": {
+    "backgroundColor": "#F6F7F7",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F7F7",
+    "navigationBarTitleText": "SheWalked",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#487D8E",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home_active.png"
+      },
+      {
+        "pagePath": "pages/create/create",
+        "text": "记录",
+        "iconPath": "assets/edit.png",
+        "selectedIconPath": "assets/edit_active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/profile.png",
+        "selectedIconPath": "assets/profile_active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

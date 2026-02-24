@@ -1,0 +1,154 @@
+<view class="container create-page">
+  <!-- 顶部导航 -->
+  <header class="header">
+    <view class="header-content">
+      <view class="close-btn" bindtap="goBack">
+        <text class="icon-close">×</text>
+      </view>
+      <text class="header-title">发布故事</text>
+      <view class="help-btn">
+        <text class="icon-help">?</text>
+      </view>
+    </view>
+  </header>
+
+  <main class="main-content">
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <view class="progress-info">
+        <view class="step-text">
+          <text class="step-label">步骤 {{currentStep}} / 5</text>
+          <text class="step-name">{{stepNames[currentStep-1]}}</text>
+        </view>
+        <text class="progress-percent">{{currentStep * 20}}%</text>
+      </view>
+      <view class="progress-bar-bg">
+        <view class="progress-bar-fill" style="width: {{currentStep * 20}}%"></view>
+      </view>
+    </view>
+
+    <!-- 步骤 1: 背景 -->
+    <view class="box1">
+      <view wx:if="{{currentStep === 1}}" class="step-content animate-fade-in">
+        <view class="intro-section">
+          <text class="section-title">当时的你</text>
+          <text class="section-desc">请提供一些关键信息，帮助我们理解你当时所处的人生情境。</text>
+        </view>
+      
+        <view class="form-section">
+          <view class="input-group">
+            <text class="input-label">故事标题 <text class="required">*</text></text>
+            <input class="form-input" placeholder="给你的故事起一个名字" bindinput="onInput" data-field="title" value="{{title}}"/>
+          </view>
+
+          <view class="input-group">
+            <text class="input-label">故事摘要 <text class="required">*</text></text>
+            <textarea class="form-textarea-short" placeholder="用一句话概括这个故事" bindinput="onInput" data-field="summary" value="{{summary}}"></textarea>
+          </view>
+
+          <view class="input-group">
+            <text class="input-label">当时的人生阶段 <text class="required">*</text></text>
+            <view class="tag-cloud">
+              <view wx:for="{{lifeStages}}" wx:key="*this" 
+                    class="tag-item {{lifeStage === item ? 'active' : ''}}" 
+                    bindtap="selectStage" data-stage="{{item}}">
+                {{item}}
+              </view>
+            </view>
+          </view>
+          <view class="input-group">
+            <text class="input-label">那段时间的你，过着怎样的生活？ <text class="required">*</text></text>
+            <textarea class="form-textarea" placeholder="你每天在为什么事情消耗精力？有没有一个反复出现，却说不出口的念头？" bindinput="onInput" data-field="background" value="{{background}}"></textarea>
+          </view>
+        </view>
+      </view>
+
+      <!-- 步骤 2: 抉择 -->
+      <view wx:if="{{currentStep === 2}}" class="step-content animate-fade-in">
+        <view class="intro-section">
+          <text class="section-title">你卡住的地方</text>
+          <text class="section-desc">描述你当时纠结的选项，以及那些让你难以抉择的因素。</text>
+        </view>
+        <view class="form-section">
+          <view class="input-group">
+            <text class="input-label">真正让你纠结的是哪一点? <text class="required">*</text></text>
+            <textarea class="form-textarea" placeholder="是害怕失去？是不甘心？还是不知道自己想要什么？" bindinput="onInput" data-field="decision" value="{{decision}}"></textarea>
+          </view>
+        </view>
+      </view>
+
+      <!-- 步骤 3: 逻辑 -->
+      <view wx:if="{{currentStep === 3}}" class="step-content animate-fade-in">
+        <view class="intro-section">
+          <text class="section-title">你当时的选择</text>
+          <text class="section-desc">分享你当时的思考过程，是什么让你最终做出了那个决定？</text>
+        </view>
+        <view class="form-section">
+          <view class="input-group">
+            <text class="input-label">最后你是怎么做决定的? <text class="required">*</text></text>
+            <textarea class="form-textarea" placeholder="是慢慢想清楚的？被某件事推着走的？还是其实并没有真正做决定？" bindinput="onInput" data-field="logic" value="{{logic}}"></textarea>
+          </view>
+        </view>
+      </view>
+
+      <!-- 步骤 4: 结果 -->
+      <view wx:if="{{currentStep === 4}}" class="step-content animate-fade-in">
+        <view class="intro-section">
+          <text class="section-title">实际结果</text>
+          <text class="section-desc">选择后带来了什么改变？真实的情况是否如你所愿？</text>
+        </view>
+        
+        <view class="form-section">
+          <view class="input-group">
+            <text class="input-label">选择后带来了什么改变? <text class="required">*</text></text>
+            <textarea 
+              class="form-textarea" 
+              placeholder="描述最终的实际情况..." 
+              bindinput="onInput" 
+              data-field="result" 
+              value="{{result}}">
+            </textarea>
+          </view>
+
+        </view>
+      </view>
+
+      <!-- 步骤 5: 反思 -->
+      <view wx:if="{{currentStep === 5}}" class="step-content animate-fade-in">
+        <view class="intro-section">
+          <text class="section-title">现在的你</text>
+          <text class="section-desc">如果重来一次，你会做出同样的决定吗？这段经历带给你什么启发？</text>
+        </view>
+        <view class="form-section">
+          <view class="input-group">
+            <text class="input-label">如果现在的你能对当时的自己说一句话，你会说什么？ <text class="required">*</text></text>
+            <textarea class="form-textarea" placeholder="如果重来一次，你会..." bindinput="onInput" data-field="reflection" value="{{reflection}}"></textarea>
+          </view>
+          <view class="input-group">
+            <text class="input-label">上传封面图</text>
+            <view class="upload-box" bindtap="chooseImage">
+              <image wx:if="{{coverImage}}" src="{{coverImage}}" mode="aspectFill" class="preview-img"></image>
+              <view wx:else class="upload-placeholder">
+                <text class="plus">+</text>
+                <text class="hint">上传封面图</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </main>
+
+  <!-- 底部操作栏 -->
+  <footer class="footer">
+    <button class="btn-secondary" bindtap="prevStep" wx:if="{{currentStep > 1}}">上一步</button>
+    <button class="btn-secondary" wx:else bindtap="saveDraft">保存草稿</button>
+    
+    <button class="btn-primary" bindtap="nextStep" wx:if="{{currentStep < 5}}">
+      下一步 <text class="icon-arrow">→</text>
+    </button>
+    <button class="btn-primary" bindtap="submitStory" wx:else loading="{{isSubmitting}}">
+      发布故事
+    </button>
+  </footer>
+</view>

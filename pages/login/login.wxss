@@ -1,0 +1,234 @@
+.login-page {
+  min-height: 100vh;
+  background: #fdfaf7;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.brand-header {
+  padding: 220rpx 0 20rpx;
+  text-align: center;
+}
+
+.brand-name {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 60rpx;
+  letter-spacing: 4rpx;
+  color: rgba(72, 125, 142, 0.6);
+  font-weight: 500;
+}
+
+.hero-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 60rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.image-container {
+  width: 100%;
+  max-width: 560rpx;
+  aspect-ratio: 1;
+  position: relative;
+  margin-bottom: 60rpx;
+}
+
+.image-blur-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(252, 239, 228, 0.5);
+  border-radius: 96rpx;
+  filter: blur(40rpx);
+  z-index: -1;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 80rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.05);
+  object-fit: cover;
+}
+
+.slogan-container {
+  text-align: center;
+  width: 100%;
+}
+
+.slogan-title {
+  font-size: 44rpx;
+  font-weight: 500;
+  color: var(--primary-color);
+  line-height: 1.4;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.slogan-desc {
+  font-size: 28rpx;
+  color: #5a6a6f;
+  line-height: 1.6;
+  display: block;
+  padding: 0 20rpx;
+}
+
+.login-actions {
+  padding: 40rpx 60rpx calc(60rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn-wechat {
+  background: var(--primary-color) !important;
+  color: #ffffff !important;
+  width: 100% !important;
+  max-width: 500rpx !important;
+  height: 100rpx !important;
+  border-radius: 50rpx !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12rpx !important;
+  font-size: 32rpx !important;
+  font-weight: 500 !important;
+  margin-bottom: 30rpx !important;
+  padding: 0 !important;
+  box-shadow: 0 8rpx 20rpx rgba(72, 125, 142, 0.2) !important;
+  white-space: nowrap !important;
+}
+
+.btn-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.phone-login-link {
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--primary-color);
+  opacity: 0.8;
+  margin-bottom: 50rpx;
+  padding: 20rpx;
+}
+
+.phone-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.input-field {
+  background: #fff;
+  height: 90rpx;
+  border-radius: 20rpx;
+  padding: 0 32rpx;
+  font-size: 28rpx;
+  border: 1rpx solid #eee;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.code-row {
+  display: flex;
+  gap: 20rpx;
+  width: 100%;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.btn-send-code {
+  width: 200rpx !important;
+  height: 90rpx !important;
+  background: #f6f7f7 !important;
+  color: var(--primary-color) !important;
+  font-size: 24rpx !important;
+  border-radius: 20rpx !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.btn-submit-login {
+  background: var(--primary-color) !important;
+  color: #fff !important;
+  width: 100% !important;
+  height: 90rpx !important;
+  border-radius: 20rpx !important;
+  font-size: 30rpx !important;
+  margin-top: 10rpx !important;
+}
+
+.back-link {
+  text-align: center;
+  font-size: 26rpx;
+  color: #999;
+  margin-top: 20rpx;
+  padding: 10rpx;
+}
+
+.quote-section {
+  text-align: center;
+  margin-bottom: 40rpx;
+  width: 100%;
+}
+
+.quote-text {
+  font-size: 26rpx;
+  color: var(--primary-color);
+  opacity: 0.7;
+  font-style: italic;
+  font-weight: 300;
+  display: block;
+}
+
+.agreement-section {
+  text-align: center;
+  font-size: 22rpx;
+  color: #ccc;
+  width: 100%;
+}
+
+.link {
+  text-decoration: underline;
+  color: var(--primary-color);
+  opacity: 0.5;
+}
+
+.decor-circle {
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  filter: blur(160rpx);
+}
+
+.top-right {
+  width: 400rpx;
+  height: 400rpx;
+  background: rgba(252, 239, 228, 0.4);
+  top: -100rpx;
+  right: -100rpx;
+}
+
+.bottom-left {
+  width: 500rpx;
+  height: 500rpx;
+  background: rgba(72, 125, 142, 0.05);
+  bottom: 20%;
+  left: -200rpx;
+}

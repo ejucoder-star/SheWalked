@@ -1,0 +1,277 @@
+.detail-page {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.content-scroll {
+  flex: 1;
+  width: 100%;
+}
+
+.cover-image {
+  width: 100%;
+  height: 500rpx;
+  background: #f0f0f0;
+  object-fit: cover;
+}
+
+.main-content {
+  padding: 40rpx;
+  margin-top: -40rpx;
+  background: #ffffff;
+  border-radius: 40rpx 40rpx 0 0;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.header-section {
+  margin-bottom: 60rpx;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  background: rgba(72, 125, 142, 0.1);
+  color: var(--primary-color);
+  padding: 6rpx 20rpx;
+  border-radius: 100rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+  display: block;
+  margin-bottom: 30rpx;
+  word-wrap: break-word;
+}
+
+.author-bar {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.author-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.author-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.post-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.story-sections {
+  margin-bottom: 80rpx;
+}
+
+.section-item {
+  margin-bottom: 50rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title .num {
+  font-size: 32rpx;
+  font-weight: 800;
+  color: var(--primary-color);
+  opacity: 0.2;
+  font-style: italic;
+}
+
+.section-title .text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.section-body {
+  padding-left: 48rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.meta-info {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.content-text {
+  font-size: 30rpx;
+  color: #444;
+  line-height: 1.8;
+  text-align: justify;
+  word-wrap: break-word;
+}
+
+.highlight {
+  background: rgba(72, 125, 142, 0.05);
+  padding: 30rpx;
+  border-radius: 24rpx;
+  margin-left: -20rpx;
+  margin-right: -20rpx;
+}
+
+.comment-section {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 60rpx;
+  padding-bottom: 160rpx; /* 增加底部留白 */
+}
+
+.comment-header {
+  margin-bottom: 40rpx;
+}
+
+.comment-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.comment-item {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 40rpx;
+}
+
+.comment-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 32rpx;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.comment-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.comment-user {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.comment-text {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  display: block;
+  margin-bottom: 8rpx;
+  word-wrap: break-word;
+}
+
+.comment-time {
+  font-size: 22rpx;
+  color: #ccc;
+}
+
+.empty-comment {
+  text-align: center;
+  color: #ccc;
+  font-size: 26rpx;
+  padding: 40rpx 0;
+}
+
+.bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  padding: 20rpx 40rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+  z-index: 100;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.05);
+}
+
+.comment-input-wrap {
+  flex: 1;
+}
+
+.comment-input {
+  background: #f6f7f7;
+  height: 80rpx;
+  border-radius: 40rpx;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+}
+
+.action-btns {
+  display: flex;
+  gap: 30rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  min-width: 60rpx;
+}
+
+.action-icon {
+  width: 48rpx;
+  height: 48rpx;
+  display: block;
+}
+
+.action-item text {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.action-item text.active {
+  color: var(--primary-color);
+}

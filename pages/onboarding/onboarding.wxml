@@ -1,0 +1,68 @@
+<view class="container onboarding-page">
+  <view class="progress-bar">
+    <view class="progress-inner" style="width: {{step === 1 ? '50%' : '100%'}}"></view>
+  </view>
+
+  <view class="content-wrap">
+    <block wx:if="{{step === 1}}">
+      <view class="header">
+        <text class="title">欢迎来到 SheWalked</text>
+        <text class="subtitle">让我们更好地了解你，为你推荐最相关的真实故事。</text>
+      </view>
+
+      <view class="section">
+        <text class="section-title">你当前的人生阶段是？（可多选）</text>
+        <view class="tag-grid">
+          <view 
+            wx:for="{{lifeStages}}" 
+            wx:key="item" 
+            class="tag-item {{selectedStages[item] ? 'active' : ''}}"
+            bindtap="toggleStage"
+            data-value="{{item}}"
+          >{{item}}</view>
+          <view class="tag-item custom" bindtap="showCustomInput">
+            <text wx:if="{{!customStage}}">+ 自定义</text>
+            <text wx:else>{{customStage}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{step === 2}}">
+      <view class="header">
+        <text class="title">关注的决策</text>
+        <text class="subtitle">你目前最关心或困扰的问题类型是？</text>
+      </view>
+
+      <view class="section">
+        <view class="tag-grid">
+          <view 
+            wx:for="{{decisionTypes}}" 
+            wx:key="item" 
+            class="tag-item {{selectedDecisions[item] ? 'active' : ''}}"
+            bindtap="toggleDecision"
+            data-value="{{item}}"
+          >{{item}}</view>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <view class="footer">
+    <button class="btn-next" bindtap="nextStep">
+      {{step === 1 ? '下一步' : '开启探索'}}
+    </button>
+  </view>
+
+  <!-- 自定义输入弹窗 -->
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-content">
+      <text class="modal-title">自定义阶段</text>
+      <input class="modal-input" placeholder="请输入你的阶段标签" bindinput="onInputCustom" value="{{tempCustom}}"/>
+      <view class="modal-btns">
+        <button class="btn-cancel" bindtap="hideModal">取消</button>
+        <button class="btn-confirm" bindtap="confirmCustom">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

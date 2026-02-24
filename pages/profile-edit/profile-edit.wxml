@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="header">
+    <text class="title">完善个人资料</text>
+    <text class="subtitle">让社区的小伙伴更好地认识你</text>
+  </view>
+
+  <view class="form-section">
+    <view class="avatar-wrap">
+      <button class="avatar-wrapper" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image class="avatar" src="{{avatarUrl || '/assets/default_avatar.png'}}"></image>
+        <view class="camera-icon">
+          <text class="material-symbols-outlined">photo_camera</text>
+        </view>
+      </button>
+      <text class="hint">点击更换头像</text>
+    </view>
+
+    <view class="input-group">
+      <text class="label">昵称</text>
+      <input type="nickname" class="input" placeholder="请输入昵称" bindblur="onNicknameBlur" value="{{nickName}}"/>
+    </view>
+
+    <button class="btn-save" bindtap="saveProfile">进入 SheWalked</button>
+  </view>
+</view>

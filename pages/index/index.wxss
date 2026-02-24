@@ -1,0 +1,266 @@
+.container {
+  min-height: 100vh;
+  background-color: #f6f7f7;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 顶部导航 */
+.nav-bar {
+  padding: 40rpx 40rpx 20rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f6f7f7;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.title-main {
+  font-size: 44rpx;
+  font-weight: 800;
+  color: #487d8e;
+  letter-spacing: 2rpx;
+}
+
+.title-sub {
+  font-size: 20rpx;
+  color: #647a82;
+  margin-top: 4rpx;
+  text-transform: uppercase;
+  letter-spacing: 1rpx;
+}
+
+.icon-size {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+/* 搜索栏 */
+.search-section {
+  padding: 20rpx 40rpx;
+}
+
+.search-bar {
+  height: 88rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.03);
+}
+
+.search-placeholder {
+  font-size: 28rpx;
+  color: #999;
+  margin-left: 16rpx;
+}
+
+/* 筛选器 */
+.filter-section {
+  position: relative;
+  padding: 10rpx 40rpx;
+  z-index: 90;
+  background-color: #f6f7f7;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 30rpx;
+}
+
+.filter-tab {
+  font-size: 28rpx;
+  color: #647a82;
+  padding: 16rpx 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.filter-tab.active {
+  color: #121617;
+  font-weight: bold;
+}
+
+.filter-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4rpx;
+  background-color: #487d8e;
+  border-radius: 2rpx;
+}
+
+.arrow-down {
+  font-size: 18rpx;
+  margin-left: 8rpx;
+  transition: transform 0.3s;
+}
+
+/* 下拉菜单 */
+.stage-menu {
+  position: absolute;
+  top: 100%;
+  left: 40rpx;
+  right: 40rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  box-shadow: 0 20rpx 40rpx rgba(0, 0, 0, 0.1);
+  padding: 30rpx;
+  display: none;
+  margin-top: 10rpx;
+}
+
+.stage-menu.show {
+  display: block;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20rpx;
+}
+
+.stage-item {
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f6f7f7;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  color: #647a82;
+}
+
+.stage-item.selected {
+  background-color: rgba(72, 125, 142, 0.1);
+  color: #487d8e;
+  font-weight: bold;
+  border: 2rpx solid #487d8e;
+}
+
+/* 故事列表 */
+.story-list {
+  flex: 1;
+  padding: 20rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.story-card {
+  background-color: #ffffff;
+  border-radius: 32rpx;
+  overflow: hidden;
+  margin-bottom: 40rpx;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.05);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.story-cover {
+  width: 100%;
+  height: 400rpx;
+  background-color: #eee;
+  object-fit: cover;
+}
+
+.story-content {
+  padding: 30rpx;
+}
+
+.story-tags {
+  margin-bottom: 16rpx;
+}
+
+.tag {
+  font-size: 20rpx;
+  color: #487d8e;
+  background-color: rgba(72, 125, 142, 0.1);
+  padding: 6rpx 16rpx;
+  border-radius: 100rpx;
+  font-weight: bold;
+}
+
+.story-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #121617;
+  line-height: 1.4;
+  display: block;
+  margin-bottom: 24rpx;
+  word-wrap: break-word;
+}
+
+.story-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.author-info {
+  display: flex;
+  align-items: center;
+}
+
+.author-avatar {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  margin-right: 12rpx;
+  background-color: #eee;
+}
+
+.author-meta {
+  font-size: 24rpx;
+  color: #647a82;
+}
+
+.read-more {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 悬浮按钮 */
+.fab-btn {
+  position: fixed;
+  right: 40rpx;
+  bottom: calc(60rpx + env(safe-area-inset-bottom));
+  width: 110rpx;
+  height: 110rpx;
+  background-color: #487d8e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10rpx 30rpx rgba(72, 125, 142, 0.4);
+  z-index: 100;
+}
+
+.plus {
+  font-size: 60rpx;
+  color: #ffffff;
+  font-weight: 300;
+}
+
+.empty-state {
+  padding: 100rpx 0;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}

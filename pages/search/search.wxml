@@ -1,0 +1,71 @@
+<view class="container search-page">
+  <!-- 搜索头部 -->
+  <view class="search-header">
+    <view class="search-input-wrap">
+      <icon type="search" size="16" color="#999"></icon>
+      <input class="search-input" placeholder="搜索故事关键词..." focus="{{!isMineMode && !isCollectionMode}}" bindinput="onSearchInput" bindconfirm="doSearch" value="{{keyword}}"/>
+      <icon type="clear" size="16" color="#ccc" wx:if="{{keyword}}" bindtap="clearSearch"></icon>
+    </view>
+    <text class="cancel-btn" bindtap="goBack">取消</text>
+  </view>
+
+  <!-- 热门搜索/历史搜索 -->
+  <view class="search-suggest" wx:if="{{!isSearching && results.length === 0}}">
+    <view class="suggest-section">
+      <text class="section-title">热门搜索</text>
+      <view class="tag-list">
+        <text class="tag" wx:for="{{hotKeys}}" wx:key="*this" bindtap="tapTag" data-val="{{item}}">{{item}}</text>
+      </view>
+    </view>
+    <view class="suggest-section" wx:if="{{history.length > 0}}">
+      <view class="section-head">
+        <text class="section-title">历史搜索</text>
+        <text class="clear-history" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="tag-list">
+        <text class="tag" wx:for="{{history}}" wx:key="*this" bindtap="tapTag" data-val="{{item}}">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <scroll-view scroll-y class="result-list" wx:if="{{results.length > 0}}">
+    <view class="result-count" wx:if="{{!isMineMode && !isCollectionMode}}">找到 {{results.length}} 条相关故事</view>
+    <view class="result-count" wx:else>{{isMineMode ? '我的故事' : '我的收藏'}} ({{results.length}})</view>
+    
+    <block wx:for="{{results}}" wx:key="_id">
+      <view class="story-item-container">
+        <!-- 故事卡片主体 -->
+        <view class="story-item" bindtap="goToDetail" data-id="{{item._id}}">
+          <view class="story-info">
+            <text class="story-title">{{item.title}}</text>
+            <text class="story-summary">{{item.summary}}</text>
+            <view class="story-meta">
+              <text class="tag-mini">{{item.lifeStage}}</text>
+              <text class="author-name">{{item.authorName}}</text>
+            </view>
+          </view>
+          <image src="{{item.coverImage || '/assets/default_cover.png'}}" mode="aspectFill" class="story-thumb"></image>
+        </view>
+        
+        <!-- 管理按钮栏：显式传递 data-id 并使用 catchtap 阻止冒泡 -->
+        <view class="admin-bar" wx:if="{{isMineMode}}">
+          <view class="admin-btn edit" catchtap="editStory" data-id="{{item._id}}" hover-class="btn-hover">
+            <text>编辑</text>
+          </view>
+          <view class="admin-btn delete" catchtap="deleteStory" data-id="{{item._id}}" hover-class="btn-hover">
+            <text>删除</text>
+          </view>
+        </view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <!-- 无结果 -->
+  <view class="no-result" wx:if="{{isSearching && results.length === 0}}">
+    <image src="/assets/icons/no_result.png" class="empty-img" wx:if="{{!isMineMode && !isCollectionMode}}"></image>
+    <text wx:if="{{!isMineMode && !isCollectionMode}}">没有找到相关故事，换个词试试吧</text>
+    <text wx:if="{{isMineMode}}">你还没有发布过故事哦</text>
+    <text wx:if="{{isCollectionMode}}">你还没有收藏过故事哦</text>
+  </view>
+</view>
