@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="header">
+    <text class="title">意见反馈</text>
+    <text class="subtitle">你的每一个建议，都让我们变得更好</text>
+  </view>
+
+  <view class="form-section">
+    <view class="input-group">
+      <text class="label">反馈内容</text>
+      <textarea class="textarea" placeholder="请详细描述你的问题或建议..." bindinput="onInput" data-field="content" maxlength="500"></textarea>
+      <text class="word-count">{{content.length}}/500</text>
+    </view>
+
+    <!-- 已移除联系方式输入框 -->
+
+    <button class="btn-submit" bindtap="submitFeedback" loading="{{submitting}}" disabled="{{submitting}}">提交反馈</button>
+  </view>
+</view>

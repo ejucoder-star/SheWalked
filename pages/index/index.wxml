@@ -1,0 +1,77 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-title">
+      <text class="title-main">SheWalked</text>
+      <text class="title-sub">女性决策与共创社区</text>
+    </view>
+    <view class="nav-actions">
+      <view class="icon-btn">
+        <image src="/assets/icons/notification.png" class="icon-size"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-section" bindtap="goToSearch">
+    <view class="search-bar">
+      <icon type="search" size="16" color="#999"></icon>
+      <text class="search-placeholder">搜索你关心的决策场景...</text>
+    </view>
+  </view>
+
+  <!-- 筛选器 -->
+  <view class="filter-section">
+    <view class="filter-tabs">
+      <view class="filter-tab {{activeFilter === 'all' ? 'active' : ''}}" bindtap="onFilterChange" data-type="all">全部故事</view>
+      <view class="filter-tab {{showStageMenu ? 'active' : ''}}" bindtap="toggleStageMenu">
+        人生阶段
+        <text class="arrow-down">{{showStageMenu ? '▲' : '▼'}}</text>
+      </view>
+    </view>
+    
+    <!-- 人生阶段下拉子菜单 -->
+    <view class="stage-menu {{showStageMenu ? 'show' : ''}}">
+      <view class="stage-grid">
+        <view class="stage-item {{activeFilter === item ? 'selected' : ''}}" 
+              wx:for="{{lifeStageOptions}}" 
+              wx:key="*this" 
+              bindtap="onFilterChange" 
+              data-type="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 故事列表 -->
+  <scroll-view scroll-y class="story-list" refresher-enabled refresher-triggered="{{loading}}" bindrefresherrefresh="fetchStories">
+    <block wx:if="{{stories.length > 0}}">
+      <!-- 关键修复：data-id="{{item._id}}" 确保 ID 正确传递 -->
+      <view class="story-card" wx:for="{{stories}}" wx:key="_id" bindtap="goToDetail" data-id="{{item._id}}">
+        <image class="story-cover" src="{{item.coverImage}}" mode="aspectFill"></image>
+        <view class="story-content">
+          <view class="story-tags">
+            <text class="tag">{{item.lifeStage}}</text>
+          </view>
+          <text class="story-title">{{item.title}}</text>
+          <view class="story-footer">
+            <view class="author-info">
+              <image class="author-avatar" src="{{item.authorAvatar || '/assets/default_avatar.png'}}"></image>
+              <text class="author-meta">{{item.authorName}}</text>
+            </view>
+            <text class="read-more">{{item.createTimeStr}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="empty-state">
+      <text>暂无相关故事，快去发布第一个吧！</text>
+    </view>
+  </scroll-view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab-btn" bindtap="goToCreate">
+    <text class="plus">+</text>
+  </view>
+</view>

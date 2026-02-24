@@ -1,0 +1,39 @@
+<view class="container login-page">
+  <view class="brand-header">
+    <text class="brand-name">SheWalked</text>
+  </view>
+
+  <view class="hero-section">
+    <view class="image-container">
+      <view class="image-blur-bg"></view>
+      <image class="hero-image" src="cloud://cloud1-4gyzi6c92228e926.636c-cloud1-4gyzi6c92228e926-1397616700/hero_bg.jpg.png" mode="aspectFill"></image>
+    </view>
+    <view class="slogan-container">
+      <text class="slogan-title">有些决定 ，没有标准答案\n但有人已经走过</text>
+      <text class="slogan-desc">这是一个女性真实人生故事社区。你可以在这里记录、复盘自己的人生选择，也可以查找与你境况相似的故事作为参考。</text>
+    </view>
+  </view>
+
+  <view class="login-actions">
+    <!-- 仅保留微信登录按钮 -->
+    <button class="btn-wechat" bindtap="wechatLogin">
+      <image src="/assets/icons/wechat.png" class="btn-icon"></image>
+      <text>微信一键登录</text>
+    </button>
+
+    <view class="quote-section">
+      <text class="quote-text">愿你在重要选择之前，少一点孤独，多一点真实</text>
+    </view>
+
+    <view class="agreement-section">
+      <text>登录即代表你同意我们的 </text>
+      <text class="link">用户协议</text>
+      <text> 与 </text>
+      <text class="link">隐私政策</text>
+    </view>
+  </view>
+
+  <!-- 背景装饰 -->
+  <view class="decor-circle top-right"></view>
+  <view class="decor-circle bottom-left"></view>
+</view>

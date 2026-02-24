@@ -1,0 +1,52 @@
+<view class="container profile-page">
+  <view class="user-card">
+    <view class="user-info" wx:if="{{userInfo}}" bindtap="goToEditProfile">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/assets/default_avatar.png'}}"></image>
+      <view class="meta">
+        <text class="nickname">{{userInfo.nickName}}</text>
+        <view class="stages">
+          <text class="stage-tag" wx:for="{{lifeStages}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <text class="edit-hint">修改资料 ></text>
+    </view>
+    <view class="login-prompt" wx:else>
+      <button class="btn-login" bindtap="goToEditProfile">完善资料并登录</button>
+      <text class="hint">登录后开启你的故事之旅</text>
+    </view>
+  </view>
+
+  <view class="stats-row">
+    <view class="stat-item" bindtap="goToMyStories">
+      <text class="num">{{stats.stories}}</text>
+      <text class="label">我的故事</text>
+    </view>
+    <view class="stat-item">
+      <text class="num">{{stats.resonances}}</text>
+      <text class="label">获得共鸣</text>
+    </view>
+    <view class="stat-item" bindtap="goToMyCollections">
+      <text class="num">{{stats.collections}}</text>
+      <text class="label">收藏</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToMyCollections">
+      <text class="menu-text">我的收藏</text>
+      <text class="arrow">→</text>
+    </view>
+    <view class="menu-item" bindtap="goToOnboarding">
+      <text class="menu-text">修改当前人生阶段</text>
+      <text class="arrow">→</text>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback">
+      <text class="menu-text">意见反馈</text>
+      <text class="arrow">→</text>
+    </view>
+    <view class="menu-item" bindtap="goToAbout">
+      <text class="menu-text">关于 SheWalked</text>
+      <text class="arrow">→</text>
+    </view>
+  </view>
+</view>

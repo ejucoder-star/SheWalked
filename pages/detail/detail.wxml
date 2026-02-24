@@ -1,0 +1,97 @@
+<view class="container detail-page">
+  <view wx:if="{{loading}}" class="loading-state">
+    <text>正在加载故事...</text>
+  </view>
+
+  <block wx:else>
+    <scroll-view scroll-y class="content-scroll">
+      <!-- 封面图 -->
+      <image class="cover-image" src="{{story.coverImage}}" mode="aspectFill"></image>
+
+      <view class="main-content">
+        <!-- 标题与作者 -->
+        <view class="header-section">
+          <view class="tags">
+            <text class="tag">{{story.lifeStage}}</text>
+          </view>
+          <text class="title">{{story.title}}</text>
+          <view class="author-bar">
+            <!-- 修改点：确保使用 /assets/default_avatar.png 指向本地根目录下的资源 -->
+            <image class="author-avatar" src="{{story.authorAvatar || '/assets/default_avatar.png'}}" mode="aspectFill"></image>
+            <view class="author-info">
+              <text class="author-name">{{story.authorName}}</text>
+              <text class="post-time">{{story.createTimeStr}} · {{story.readTime || 3}}min阅读</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 结构化内容：从 storyContent 中读取 -->
+        <view class="story-sections">
+          <view class="section-item">
+            <view class="section-title">
+              <text class="num">01</text>
+              <text class="text">当时的我</text>
+            </view>
+            <view class="section-body">
+              <text class="content-text">{{story.storyContent.background}}</text>
+            </view>
+          </view>
+
+          <view class="section-item">
+            <view class="section-title">
+              <text class="num">02</text>
+              <text class="text">我卡住的地方</text>
+            </view>
+            <view class="section-body">
+              <text class="content-text">{{story.storyContent.decision}}</text>
+            </view>
+          </view>
+
+          <view class="section-item">
+            <view class="section-title">
+              <text class="num">03</text>
+              <text class="text">当时我的选择</text>
+            </view>
+            <view class="section-body">
+              <text class="content-text">{{story.storyContent.logic}}</text>
+            </view>
+          </view>
+
+          <view class="section-item">
+            <view class="section-title">
+              <text class="num">04</text>
+              <text class="text">后来发生的事</text>
+            </view>
+            <view class="section-body">
+              <text class="content-text">{{story.storyContent.result}}</text>
+            </view>
+          </view>
+
+          <view class="section-item highlight">
+            <view class="section-title">
+              <text class="num">05</text>
+              <text class="text">现在的我</text>
+            </view>
+            <view class="section-body">
+              <text class="content-text">{{story.storyContent.reflection}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <!-- 底部交互栏 -->
+    <view class="bottom-bar">
+      <view class="action-btns">
+        <view class="action-item" bindtap="toggleLike">
+          <image class="action-icon" src="{{isLiked ? '/assets/icons/like_active.png' : '/assets/icons/like.png'}}"></image>
+          <text class="{{isLiked ? 'active' : ''}}">{{story.likes || 0}}</text>
+        </view>
+        <view class="action-item" bindtap="toggleCollect">
+          <image class="action-icon" src="{{isCollected ? '/assets/icons/collect_active.png' : '/assets/icons/collect.png'}}"></image>
+          <text class="{{isCollected ? 'active' : ''}}">收藏</text>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
